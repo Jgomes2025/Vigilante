@@ -1,11 +1,16 @@
 VIGILANTE – VIGILANCIA INTEGRADA GEOESPACIAL DE IGNICOES: LOCALIZAR, ALERTAR, NOTIFICAR, TRANSFORMAR, EDUCAR
-Fogo e fumaca na Amazonia e em Manaus (2019-2026) – versao 1.0.69, 12/12/2026
+Fogo e fumaca na Amazonia e em Manaus (2019-2026) – versao 1.0.70, 12/12/2026
 
 COMO ABRIR
-1) Arquivo unico (Vigilante_v1.0.69.html): de dois cliques. Tudo esta embutido (dados, textos e fotos).
+1) Arquivo unico (Vigilante_v1.0.70.html): de dois cliques. Tudo esta embutido (dados, textos e fotos).
 2) Pasta do site (este ZIP): para publicar no GitHub Pages, Firebase Hosting ou outro servidor.
    Para testar no computador, abra um terminal nesta pasta e rode:  python -m http.server 8000
    e acesse http://localhost:8000  (abrir o index.html com dois cliques nao carrega os dados).
+
+VERSAO LEVE DO SITE (a partir da 1.0.70)
+A pagina inicial baixa so o necessario (cerca de 2,5 MB comprimidos). As figuras interativas ficam na pasta apps/,
+os dados por cidade e da Hemeroteca em cid.json e hem.json, o nivel de fumaca em fum_15/25/375.json e as fotos de
+satelite em cic/*.webp. Cada parte e baixada so quando a secao que a usa e aberta. Mantenha todas as pastas juntas.
 
 CONTADORES E RELATOS
 O contador de acessos, os relatos de fumaca (Ferramenta 4), os fogos relatados (Ferramenta 5), o contador da Ferramenta 3 e os indicadores de uso
