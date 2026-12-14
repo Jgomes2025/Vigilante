@@ -70,7 +70,7 @@ function anim(root){if(RM)return;root.querySelectorAll('animate').forEach(a=>{tr
 function rep(){try{parent.postMessage({ogApp:APPID,h:Math.ceil(document.documentElement.scrollHeight)},'*')}catch(_){}}
 new ResizeObserver(rep).observe(document.body);
 // v1.0.24: dados por cidade, guardados uma vez na pagina principal
-const CX=(()=>{for(const d of [()=>parent.document,()=>document]){try{const e=d().getElementById('og-cid');if(e)return JSON.parse(e.textContent)}catch(_){}}return null})();
+const CX=null;
 const CIDN=()=>CX?Object.keys(CX.cid).filter(n=>n!='Manaus'):[];
 function cidOpt(sel){const v=sel.value||'Manaus',R=CIDN().filter(n=>CX.cid[n].rmm).sort((a,b)=>a.localeCompare(b,'pt')),O=CIDN().filter(n=>!CX.cid[n].rmm).sort((a,b)=>a.localeCompare(b,'pt'));
  sel.innerHTML=`<option value="Manaus">Manaus</option>`+(R.length?`<optgroup label="${esc(t('c_rmm'))}">${R.map(n=>`<option>${esc(n)}</option>`).join('')}</optgroup>`:'')+(O.length?`<optgroup label="${esc(t('c_out'))}">${O.map(n=>`<option>${esc(n)}</option>`).join('')}</optgroup>`:'');sel.value=v}
