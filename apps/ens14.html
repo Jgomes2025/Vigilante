@@ -56,7 +56,7 @@ function pcol(x,y,w,h,col,ic,tt,vert=true,mx=26){if(!(w>0&&h>0))return '';const 
  return `${pat}<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${id})" ${tt?`data-t="${tt}"`:''}>${an}</rect>`}
 function anim(root){if(RM)return;root.querySelectorAll('animate').forEach(a=>{try{a.beginElement()}catch(_){}})}
 // altura e idioma
-function rep(){try{parent.postMessage({ogApp:APPID,h:Math.ceil(document.documentElement.scrollHeight)},'*')}catch(_){}}
+function rep(){try{parent.postMessage({ogApp:APPID,h:Math.ceil(Math.max(document.body.scrollHeight,document.body.getBoundingClientRect().height))},'*')}catch(_){}}
 new ResizeObserver(rep).observe(document.body);
 // v1.0.24: dados por cidade, guardados uma vez na pagina principal
 const CX=null;

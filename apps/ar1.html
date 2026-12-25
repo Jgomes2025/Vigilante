@@ -27,15 +27,15 @@ table{border-collapse:collapse;width:100%;font-size:14px}th{color:var(--mut);fon
 @keyframes pig{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 @keyframes pop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
 @media(prefers-reduced-motion:reduce){.pib,.piw i{animation:none}}
-</style></head><body><div class="w">
+</style><style>/* v1.0.100 */.g2.lay{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start}@media(min-width:900px){.g2.lay{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:stretch;margin-bottom:12px}.g2.lay>div{display:flex;flex-direction:column;min-width:0}.g2.lay>div>.pn:last-child{flex:1 1 auto;margin-bottom:0}#mapp{display:flex;flex-direction:column}#mapp #map{flex:1 1 0;min-height:340px;height:auto}#onde{columns:2;column-gap:30px}#onde>.og{break-inside:avoid}#onde>.og:first-child>.pt{margin-top:0}#onde ul{margin-top:4px}}</style></head><body><div class="w">
 <div class="bar" style="display:block"><div class="pt" style="font-size:14.5px" data-i="esc"></div>
 <div class="gl" data-i="g_rmm"></div><div class="seg cb" id="b1"></div><div class="gl" data-i="g_out"></div><div class="seg cb" id="b2"></div>
 <div class="lgd"><span data-i="nivel"></span> <span id="nvl"></span></div>
 <label style="display:block;margin-top:10px;max-width:420px"><span data-i="dens"></span><input type="range" id="den" min="10" max="100" step="5" value="50" style="width:100%"></label></div>
 <div class="kp"><div><span data-i="k_inst"></span><b id="k1"></b></div><div><span data-i="k_func"></span><b id="k2"></b></div><div><span data-i="k_ideal"></span><b id="k3"></b></div><div><span data-i="k_falt"></span><b id="k4"></b></div></div>
-<div class="g2" style="grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start">
+<div class="g2 lay">
 <div><div class="pn" id="rec"></div><div class="pn" id="tp"></div><div class="pn" id="ref"></div></div>
-<div><div class="pn"><div class="pt" data-i="map_t"></div><div class="ps" data-i="map_s"></div><svg id="map" class="full" viewBox="0 0 400 400" role="img"></svg><div class="nt" id="mapn" style="margin-top:4px"></div></div><div class="pn" id="onde"></div></div></div>
+<div><div class="pn" id="mapp"><div class="pt" data-i="map_t"></div><div class="ps" data-i="map_s"></div><svg id="map" class="full" viewBox="0 0 400 400" role="img"></svg><div class="nt" id="mapn" style="margin-top:4px"></div></div></div></div> <div class="pn" id="onde"></div>
 <div class="pn" style="overflow-x:auto"><div class="pt" id="tabt"></div><div class="ps" data-i="tab_c"></div><table id="tb" style="min-width:640px"></table><button type="button" id="csv" style="margin-top:8px" data-i="csv"></button></div>
 <div class="nt" data-i="nota"></div>
 <style>.gl{color:var(--mut);font-size:12.5px;margin:8px 0 4px}.cb button{display:inline-flex;align-items:center;gap:6px}.cb i,.lgd i{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}.lgd{font-size:12.5px;color:var(--mut);margin-top:8px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}.lgd span{display:inline-flex;gap:5px;align-items:center}
@@ -68,7 +68,7 @@ function pcol(x,y,w,h,col,ic,tt,vert=true,mx=26){if(!(w>0&&h>0))return '';const 
  return `${pat}<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${id})" ${tt?`data-t="${tt}"`:''}>${an}</rect>`}
 function anim(root){if(RM)return;root.querySelectorAll('animate').forEach(a=>{try{a.beginElement()}catch(_){}})}
 // altura e idioma
-function rep(){try{parent.postMessage({ogApp:APPID,h:Math.ceil(document.documentElement.scrollHeight)},'*')}catch(_){}}
+function rep(){try{parent.postMessage({ogApp:APPID,h:Math.ceil(Math.max(document.body.scrollHeight,document.body.getBoundingClientRect().height))},'*')}catch(_){}}
 new ResizeObserver(rep).observe(document.body);
 // v1.0.24: dados por cidade, guardados uma vez na pagina principal
 const CX=null;
@@ -126,13 +126,13 @@ function mapa(m,R){const X=m.X,r=X.r[PT],cx=200,cy=200,mx=Math.max(...(r?r.s:[1]
   o+=`<circle cx="${x}" cy="${y}" r="5" fill="${p[2]==1?'#2ea595':'#0f1712'}" stroke="#2ea595" stroke-width="2"/>`});
  o+=`<circle cx="${cx}" cy="${cy}" r="3" fill="#ecefe7"/>`;$('map').innerHTML=o;$('map').setAttribute('aria-label',t('map_t')+': '+SEL);hov($('map'));
  $('mapn').textContent=r&&r.l>=1?t('loc',{p:nf(r.l,1)}):''}
-function onde(m,R){const X=m.X;let h=`<div class="pt">${t('onde_t',{c:esc(SEL)})}</div><ul>`;
+function onde(m,R){const X=m.X;let h=`<div class="og"><div class="pt">${t('onde_t',{c:esc(SEL)})}</div><ul>`;
  const ds=R.slice(0,m.s).map(z=>dir(z[0])),dj=lst(ds);
- h+=`<li>${t('o1',{u:m.u})}</li><li>${t('o2',{s:m.s,ss:m.s>1?'s':'',dir:dj,top:topTxt(SEL)})}</li>`;if(m.k)h+=`<li>${t('o3',{k:m.k,dir:dir(R[0][0])})}</li>`;h+=`<li>${t('o4')}</li></ul>`;
+ h+=`<li>${t('o1',{u:m.u})}</li><li>${t('o2',{s:m.s,ss:m.s>1?'s':'',dir:dj,top:topTxt(SEL)})}</li>`;if(m.k)h+=`<li>${t('o3',{k:m.k,dir:dir(R[0][0])})}</li>`;h+=`<li>${t('o4')}</li></ul></div>`;
  if(SEL=='Manaus'){const Z=S.zonas,tot=Z.reduce((s,z)=>s+z[1],0),k=['zn','zl','zo'];let tb=`<table style="margin:8px 0"><thead><tr>${t('z_h').split('|').map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>`;
   Z.forEach((z,j)=>{const a=X.sn.filter(s=>s[2]==1&&s[3]==j).length,g=Math.round(m.u*z[1]/tot);tb+=`<tr><td>${t(k[j])}</td><td>${nf(z[1])}</td><td>${a}</td><td>${g}</td><td><b style="color:${g>a?'#ffb066':'#35b36f'}">${Math.max(0,g-a)}</b></td></tr>`});
-  h+=`<div class="pt" style="font-size:14.5px;margin-top:8px">${t('z_t')}</div>${tb}</tbody></table><div class="nt" style="margin-top:0">${t('z_n')}</div>`}
- h+=`<div class="pt" style="font-size:14.5px;margin-top:10px">${t('reg_t')}</div><ul>${t('reg').split('|').map(x=>`<li>${x}</li>`).join('')}</ul>`;$('onde').innerHTML=h}
+  h+=`<div class="og"><div class="pt" style="font-size:14.5px;margin-top:8px">${t('z_t')}</div>${tb}</tbody></table><div class="nt" style="margin-top:0">${t('z_n')}</div></div>`}
+ h+=`<div class="og"><div class="pt" style="font-size:14.5px;margin-top:10px">${t('reg_t')}</div><ul>${t('reg').split('|').map(x=>`<li>${x}</li>`).join('')}</ul></div>`;$('onde').innerHTML=h}
 function linhas(){return N.map(c=>{const m=calc(c);return {c,pop:C[c].pop,w:C[c].w,inst:m.inst,a:m.a,n:m.n,f:m.falt}}).sort((x,y)=>y.f-x.f||y.pop-x.pop)}
 function tabela(){const L=linhas(),H=t('tab_h').split('|');$('tabt').textContent=t('tab_t',{n:N.length});
  let h=`<thead><tr>${H.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>`;
