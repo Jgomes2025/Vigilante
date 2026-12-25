@@ -1,8 +1,8 @@
 VIGILANTE DA AMAZONIA – VIGILANCIA INTEGRADA GEOESPACIAL DE IGNICOES: LOCALIZAR, ALERTAR, NOTIFICAR, TRANSFORMAR, EDUCAR
-Fogo e fumaca na Amazonia e em Manaus (2019-2026) – versao 1.0.97, 23/12/2026
+Fogo e fumaca na Amazonia e em Manaus (2019-2026) – versao 1.0.98, 25/12/2026
 
 COMO ABRIR
-1) Arquivo unico (VIGILANTE-DA-AMAZONIA_v1.0.97.html): de dois cliques. Tudo esta embutido (dados, textos e fotos).
+1) Arquivo unico (VIGILANTE-DA-AMAZONIA_v1.0.98.html): de dois cliques. Tudo esta embutido (dados, textos e fotos).
 2) Pasta do site (este ZIP): para publicar no GitHub Pages, Firebase Hosting ou outro servidor.
    Para testar no computador, abra um terminal nesta pasta e rode:  python -m http.server 8000
    e acesse http://localhost:8000  (abrir o index.html com dois cliques nao carrega os dados).
